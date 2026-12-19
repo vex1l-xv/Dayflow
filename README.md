@@ -14,7 +14,7 @@ An offline-first Progressive Web App (PWA) for customizable habit tracking, flex
 
 - Vanilla HTML, CSS and JavaScript (`index.html`, `sw.js`, `manifest.webmanifest`)
 - Firebase Authentication and Cloud Firestore (`firestore.rules`)
-- Hosted on Firebase Hosting
+- Hosted on GitHub pages
 
 ## License
 
