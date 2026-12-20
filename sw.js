@@ -4,7 +4,7 @@
 
    Updates: a new version installs in the background and then WAITS. The page shows "Update available — Reload"
    and, when the user taps Reload, posts { type: 'SKIP_WAITING' } so the new worker takes over. Nothing reloads by itself. */
-const CACHE = 'dayflow-v7';
+const CACHE = 'dayflow-v8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -25,6 +25,16 @@ self.addEventListener('message', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;   // leave every cross-origin request alone
+  // the manifest is always network first: a stale cached copy keeps old theme/background colours alive in installed apps
+  if (new URL(req.url).pathname.endsWith('/manifest.webmanifest')) {
+    e.respondWith(
+      fetch(req, {cache: 'no-cache'}).then(res => {
+        if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return res;
+      }).catch(() => caches.open(CACHE).then(c => c.match(req)))
+    );
+    return;
+  }
   // pages: network first so updates arrive; fall back to the cached app shell when offline
   if (req.mode === 'navigate') {
     e.respondWith(
