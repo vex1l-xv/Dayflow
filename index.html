@@ -6,7 +6,7 @@
 <title>Dayflow – Daily Habit Tracker</title>
 <meta name="description" content="Offline daily habit tracker: habits, workouts, water, focus timer, mood and journal. Your data stays on your device.">
 <meta name="theme-color" content="#000000">
-<script>(function(){var d=document.documentElement,t='oled';try{var v=localStorage.getItem('dayflow.theme');if(v)t=v;if(t==='dark')t='oled';if(t==='light')t='paper-light';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'oled':'paper-light';}catch(e){}if(['oled','crimson-noir','cobalt-glass','amber-telemetry','paper-light'].indexOf(t)<0)t='oled';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',{'oled':'#000000','crimson-noir':'#090305','cobalt-glass':'#02040a','amber-telemetry':'#000000','paper-light':'#faf9f6'}[t]);})();</script>
+<script>(function(){var d=document.documentElement,t='oled';try{var v=localStorage.getItem('dayflow.theme');if(v)t=v;if(t==='dark')t='oled';if(t==='light')t='paper-light';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'oled':'paper-light';}catch(e){}if(['oled','crimson-noir','cobalt-glass','amber-telemetry','paper-light'].indexOf(t)<0)t='oled';d.setAttribute('data-theme',t);})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -43,8 +43,8 @@
   --shadow:0 1px 2px rgba(17,17,17,.06),0 4px 14px rgba(17,17,17,.05);color-scheme:light;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--bg);min-height:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -53,10 +53,7 @@ button{cursor:pointer}
 .app{min-height:100vh;min-height:100dvh}
 .main{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
 .wrap{max-width:1040px;margin:0 auto}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red 50%,transparent)){
-  .nav{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
-}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;min-height:56px}
 .nav button[aria-current="page"]{color:var(--primary)}
 .nav button[aria-current="page"] .nav-ic{background:var(--primary-soft)}
