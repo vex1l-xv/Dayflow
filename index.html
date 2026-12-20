@@ -446,35 +446,56 @@ h1,h2,h3,.big,.hero-n,.ring-t{font-family:var(--font-h);font-variant-numeric:lin
 .wp-ctl .mt-s{margin-top:12px}
 .wp-ctl .wp-step strong{font-size:15px}
 .wp-ctl .small{font-size:12.5px;line-height:1.4}
-/* ---------- Google sign-in screen (opened from Settings → Account & sync) ---------- */
-.si-screen{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;overflow:auto;background:var(--bg);color:var(--text);padding:max(12px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums;animation:siIn var(--dur-slow) var(--ease) both}
+/* ---------- Google sign-in screen (opened from Settings → Account & sync): Vanta globe, monochrome editorial ---------- */
+.si-screen{--text:#f2f1ec;--muted:#a3a8b0;--danger:#ff9d92;--line:rgba(255,255,255,.14);color-scheme:dark;position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;overflow:auto;background:#171a20;color:var(--text);padding:max(12px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums;animation:siIn var(--dur-slow) var(--ease) both}
 .si-screen.closing{animation:siOut var(--dur) var(--ease) forwards;pointer-events:none}
 @keyframes siIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes siOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.985)}}
-@keyframes siOrb{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes siUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-:root[data-style="glass"] .si-screen{background:radial-gradient(55% 40% at 50% 14%,rgba(var(--prim-rgb),.28),transparent 70%),radial-gradient(70% 50% at 50% 104%,rgba(var(--prim-rgb),.2),transparent 70%),var(--bg)}
-.si-bar{width:100%;max-width:440px;display:flex;align-items:center;flex:none;min-height:44px}
+.si-hero{position:fixed;left:0;right:0;top:0;bottom:12%;z-index:0;overflow:hidden;background:#171a20}
+.si-globe{position:absolute;inset:0}
+.si-globe canvas{display:block}
+.si-fb{position:absolute;inset:0;display:none;place-items:center}
+.si-hero.fb .si-fb{display:grid}
+.si-fb svg{width:min(300px,72vw,38vh);height:auto;fill:none;stroke:rgba(242,241,236,.55);stroke-width:1}
+.si-fb svg circle.d{fill:#f2f1ec;stroke:none}
+.si-veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(23,26,32,.35) 0%,rgba(23,26,32,0) 22%,rgba(23,26,32,0) 42%,rgba(23,26,32,.74) 74%,rgba(23,26,32,.92) 100%)}
+.si-bar{position:relative;z-index:2;width:100%;max-width:440px;display:flex;align-items:center;flex:none;min-height:44px}
 .si-bar .icon-btn{width:38px;height:38px;border-radius:10px}
 .si-bar .ic{width:18px;height:18px}
-.si-main{flex:1;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0 16px}
-.si-orb{position:relative;flex:none;width:min(240px,60vw,32vh);aspect-ratio:1;margin-bottom:clamp(12px,3vh,22px);animation:siOrb 700ms var(--ease) 80ms both;-webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);mask-image:radial-gradient(closest-side,#000 86%,transparent 100%)}
-.si-orb canvas{display:block;width:100%;height:100%}
+.si-main{position:relative;z-index:2;flex:1;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:8px 0 clamp(8px,4vh,30px)}
 .si-txt{width:100%;zoom:var(--tz)}
 .si-txt>*{animation:siUp 520ms var(--ease) both}
 .si-txt>:nth-child(2){animation-delay:60ms}.si-txt>:nth-child(3){animation-delay:120ms}.si-txt>:nth-child(4){animation-delay:160ms}.si-txt>:nth-child(5){animation-delay:200ms}
-.si-txt h2{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-:root[data-head="classic"] .si-txt h2{font-size:22px;font-weight:750;letter-spacing:-.015em}
-.si-sub{margin:8px auto 0;max-width:32ch;font-size:13px;line-height:1.5;color:var(--muted)}
-.si-go{width:100%;max-width:300px;min-height:42px;margin-top:20px;padding:8px 14px;font-size:14px;font-weight:600;gap:10px}
-.si-go[aria-disabled="true"]{opacity:.6;cursor:default}
+.si-txt h2{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+:root[data-head="classic"] .si-txt h2{font-size:26px;font-weight:750;letter-spacing:-.02em}
+.si-sub{margin:10px auto 0;max-width:32ch;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.si-msg{min-height:18px;margin-top:12px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.si-msg.err{color:var(--danger)}
 .si-g{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#fff}
 .si-g svg{width:14px;height:14px;display:block}
-.si-msg{min-height:18px;margin-top:10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
-.si-msg.err{color:var(--danger)}
-.si-skip{min-height:36px;margin-top:2px;padding:6px 12px;font-size:13px;font-weight:550;color:var(--muted);background:none;border-color:transparent}
-.si-skip:hover{color:var(--text)}
-:root[data-style="outline"] .si-go{box-shadow:0 0 0 1px rgba(var(--prim-rgb),.5)}
+/* frosted glass: translucent white surface, blur, crisp light hairline, bright top highlight (:root prefix beats the theme/glass button rules) */
+:root .si-screen .btn.si-go,:root .si-screen .btn.si-skip,:root .si-screen .si-bar .icon-btn{color:#fff;border:1px solid rgba(255,255,255,.36);background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.1) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.35);transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur-fast) var(--ease)}
+:root .si-screen .btn.si-go{width:100%;max-width:300px;min-height:46px;margin-top:22px;padding:8px 14px;font-size:14.5px;font-weight:600;gap:10px}
+:root .si-screen .btn.si-skip{width:100%;max-width:300px;min-height:44px;margin-top:10px;padding:6px 12px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.24);background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 20px rgba(0,0,0,.28)}
+:root .si-screen .btn.si-go:hover,:root .si-screen .si-bar .icon-btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.16) 100%);border-color:rgba(255,255,255,.55)}
+:root .si-screen .btn.si-skip:hover{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 100%);border-color:rgba(255,255,255,.4)}
+:root .si-screen .btn.si-go:active,:root .si-screen .btn.si-skip:active{transform:scale(.985)}
+:root .si-screen .btn.si-go[aria-disabled="true"]{opacity:.6;cursor:default}
+:root .si-screen .btn:disabled{opacity:.45}
+.si-screen :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root .si-screen .btn.si-go,:root .si-screen .btn.si-skip,:root .si-screen .si-bar .icon-btn{background:rgba(58,62,70,.92)}
+}
+@media (max-height:540px){.si-hero{bottom:0;opacity:.5}.si-veil{background:rgba(23,26,32,.5)}.si-main{justify-content:center}}
+/* ---------- PWA update notice ---------- */
+.upd{position:fixed;left:50%;bottom:calc(144px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:45;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:5px 5px 5px 16px;border-radius:999px;background:var(--surface2);color:var(--text);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:14px;font-weight:600;opacity:0;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.upd.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:820px){.upd{bottom:88px}}
+.upd-t{white-space:nowrap}
+.upd .upd-go{min-height:36px;padding:4px 16px;border:0;box-shadow:none;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:14px}
+.upd .upd-go:disabled{opacity:.6;cursor:default}
+.upd .upd-x{width:36px;height:36px;border:0;box-shadow:none;background:none;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:20px;line-height:1}
 </style>
 </head>
 <body>
@@ -1967,7 +1988,7 @@ const firebaseConfig = {
   appId: "1:636285040189:web:7e96b283dc68a5771fdc54",
   measurementId: "G-YRRFRPQM3N"
 };
-const K_ACCT = 'dayflow.acct', K_OWNER = 'dayflow.owner', K_SYNCED = 'dayflow.synced', K_REDIR = 'dayflow.redirect';
+const K_ACCT = 'dayflow.acct', K_OWNER = 'dayflow.owner', K_SYNCED = 'dayflow.synced', K_REDIR = 'dayflow.redirect', K_REDIR_AT = 'dayflow.redirectAt';
 const PUSH_DELAY = 1500, MAX_DOC_BYTES = 900000;
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -1975,7 +1996,7 @@ const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else 
 const Cloud = {
   supported: /^https?:$/.test(location.protocol),
   status: 'off', msg: '', signInMsg: '', hint: null, busy: false, renderedHint: false,
-  fa: null, fu: null, fs: null, app: null, auth: null, db: null, sdkPromise: null, authBound: false,
+  fa: null, fu: null, fs: null, app: null, auth: null, db: null, sdkPromise: null, authBound: false, redirP: null,
   uid: null, ref: null, unsub: null, ready: false, seq: 0,
   rev: 0, pushTimer: null, pushing: false, again: false, force: false, badRemote: false,
   retry: 0, lastSync: parseInt(lsGet(K_SYNCED), 10) || null, pendingRender: false
@@ -2143,12 +2164,24 @@ function loadSdk() {
   }
   return Cloud.sdkPromise;
 }
+const REDIR_WINDOW = 5 * 60 * 1000;   /* a redirect attempt younger than this blocks another automatic redirect (loop guard) */
 async function cloudBoot() {
   await loadSdk();
-  if (Cloud.authBound) return;
-  Cloud.authBound = true;
-  Cloud.fu.onAuthStateChanged(Cloud.auth, u => { cloudAuthChanged(u).catch(cloudFail); }, cloudFail);
-  if (lsGet(K_REDIR)) { lsSet(K_REDIR, null); Cloud.fu.getRedirectResult(Cloud.auth).catch(e => { Cloud.busy = false; signInError(e); }); }
+  if (!Cloud.authBound) {
+    Cloud.authBound = true;
+    Cloud.fu.onAuthStateChanged(Cloud.auth, u => { cloudAuthChanged(u).catch(cloudFail); }, cloudFail);
+  }
+  if (!Cloud.redirP && lsGet(K_REDIR)) Cloud.redirP = finishRedirect();
+  if (Cloud.redirP) await Cloud.redirP;     /* sign-in waits for a pending redirect result instead of racing it */
+}
+async function finishRedirect() {
+  try {
+    const r = await Cloud.fu.getRedirectResult(Cloud.auth);
+    if (r && r.user) return;                /* onAuthStateChanged takes it from here */
+    if (typeof Cloud.auth.authStateReady === 'function') await Cloud.auth.authStateReady();
+    if (!Cloud.auth.currentUser) { Cloud.busy = false; signInError({code:'dayflow/redirect-lost'}); }   /* came back with no session: storage was lost on the round trip */
+  } catch (e) { Cloud.busy = false; signInError(e); }
+  finally { lsSet(K_REDIR, null); }
 }
 async function cloudAuthChanged(user) {
   const seq = ++Cloud.seq;
@@ -2284,34 +2317,60 @@ async function cloudResume() {
 }
 
 /* ----- sign in / out ----- */
+const SIGNIN_MSGS = {
+  'auth/unauthorized-domain': () => 'This web address isn’t approved for sign-in. In the Firebase Console open Authentication → Settings → Authorized domains and add ' + location.hostname + '.',
+  'auth/operation-not-allowed': () => 'Google sign-in is switched off. In the Firebase Console open Authentication → Sign-in method and enable Google.',
+  'auth/network-request-failed': () => 'No internet connection. Try again when you’re online.',
+  'auth/popup-blocked': () => 'Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.',
+  'auth/popup-closed-by-user': () => 'The Google window was closed before sign-in finished. Tap Continue with Google to try again.',
+  'auth/user-cancelled': () => 'Google sign-in was cancelled. Tap Continue with Google to try again.',
+  'auth/operation-not-supported-in-this-environment': () => 'This browser can’t run Google sign-in from here. Open Dayflow in Chrome or Safari and try again.',
+  'auth/web-storage-unsupported': () => 'Your browser is blocking the storage that sign-in needs. Turn off private mode or allow cookies and site data, then try again.',
+  'auth/internal-error': () => 'Google sign-in hit an internal error. Try again; if it repeats, check the OAuth settings in the Firebase Console.',
+  'auth/invalid-api-key': () => 'The Firebase API key was rejected. Check the key and its restrictions in the Google Cloud Console.',
+  'auth/app-not-authorized': () => 'This app isn’t allowed to use the Firebase project. Check the API key restrictions in the Google Cloud Console.',
+  'auth/user-disabled': () => 'This Google account has been disabled in the Firebase project.',
+  'auth/too-many-requests': () => 'Too many attempts. Wait a few minutes and try again.',
+  'auth/account-exists-with-different-credential': () => 'An account with this email already exists with a different sign-in method.',
+  'dayflow/unsupported': () => 'Sign-in works from the hosted https address, not from a downloaded file.',
+  'dayflow/redirect-lost': () => 'Google sign-in didn’t make it back to Dayflow, so no session was created. Try again; if it repeats, open Dayflow in a normal browser tab.'
+};
 function signInError(e) {
-  const code = String((e && e.code) || '');
-  console.warn('Dayflow sign-in:', e);
-  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled') { Cloud.signInMsg = ''; updateSyncUI(); return; }
-  let msg = 'Sign-in didn’t work. Please try again.';
-  if (code === 'auth/unauthorized-domain') msg = 'This web address isn’t approved for sign-in yet. In the Firebase Console go to Authentication → Settings → Authorized domains and add ' + location.hostname + '.';
-  else if (code === 'auth/operation-not-allowed') msg = 'Google sign-in isn’t switched on yet. In the Firebase Console go to Authentication → Sign-in method and enable Google.';
-  else if (code === 'auth/network-request-failed' || !navigator.onLine) msg = 'No internet connection. Try again when you’re online.';
-  else if (code === 'dayflow/unsupported') msg = 'Sign-in works from the hosted https address, not from a downloaded file.';
-  Cloud.signInMsg = msg; updateSyncUI(); toast(msg.length > 90 ? 'Sign-in failed — see Settings for details.' : msg);
+  let code = String((e && e.code) || '');
+  const text = String((e && e.message) || '');
+  if (!code) code = (!navigator.onLine || /Failed to fetch|dynamically imported|Importing a module/i.test(text)) ? 'auth/network-request-failed' : 'dayflow/' + String((e && e.name) || 'unknown-error').toLowerCase();
+  console.warn('Dayflow sign-in:', code, e);
+  if (code === 'auth/cancelled-popup-request') { Cloud.signInMsg = ''; updateSyncUI(); return; }   /* a second tap replaced the first popup: not a failure */
+  let msg = (SIGNIN_MSGS[code] || (() => 'Sign-in didn’t work. Please try again.'))();
+  if (code !== 'dayflow/unsupported') msg += ' (' + code + ')';
+  if (e && e.loopGuard) msg += ' A redirect sign-in was already tried a moment ago, so Dayflow won’t send you to Google again automatically.';
+  Cloud.signInMsg = msg; updateSyncUI();
+  toast((code === 'auth/popup-closed-by-user' ? 'Sign-in window closed' : 'Sign-in failed') + ' (' + code + ')');
 }
+const REDIR_FALLBACK_CODES = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-storage-unsupported'];
 async function cloudSignIn() {
   if (!Cloud.supported) { signInError({code:'dayflow/unsupported'}); return; }
   if (Cloud.busy) return;
   if (!navigator.onLine) { signInError({code:'auth/network-request-failed'}); return; }
   Cloud.busy = true; Cloud.signInMsg = ''; updateSyncUI();
   try {
-    await cloudBoot();
+    await cloudBoot();                                               /* also settles any pending redirect result first */
+    if (Cloud.auth.currentUser) { Cloud.busy = false; updateSyncUI(); return; }   /* already signed in; onAuthStateChanged does the rest */
     const provider = new Cloud.fu.GoogleAuthProvider();
     provider.setCustomParameters({prompt:'select_account'});
     try { await Cloud.fu.signInWithPopup(Cloud.auth, provider); }
     catch (e) {
-      if (e && ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-storage-unsupported'].includes(e.code)) {
-        lsSet(K_REDIR, '1'); await Cloud.fu.signInWithRedirect(Cloud.auth, provider); return;
+      if (e && REDIR_FALLBACK_CODES.includes(e.code)) {
+        /* Redirect is the last resort. Never start a second one right after a failed one: that is what made a loop of
+           firebaseapp.com/__/auth/handler pages ("The requested action is invalid"). */
+        if (Date.now() - (parseInt(lsGet(K_REDIR_AT), 10) || 0) < REDIR_WINDOW) { e.loopGuard = true; throw e; }
+        lsSet(K_REDIR, '1'); lsSet(K_REDIR_AT, String(Date.now()));
+        await Cloud.fu.signInWithRedirect(Cloud.auth, provider);     /* navigates away; busy resets on the next load */
+        return;
       }
       throw e;
     }
-  } catch (e) { Cloud.busy = false; signInError(e); }
+  } catch (e) { Cloud.busy = false; lsSet(K_REDIR, null); signInError(e); }
 }
 async function cloudSignOutFlow() {
   const choice = await openDialog({
@@ -2346,6 +2405,7 @@ async function cloudForcePush() {
 function cloudStart() { if (Cloud.hint || lsGet(K_REDIR)) cloudBoot().catch(cloudFail); }
 window.addEventListener('online', () => { if (Cloud.hint) cloudResume(); });
 window.addEventListener('offline', () => { if (Cloud.hint) setStatus('offline'); });
+window.addEventListener('pageshow', e => { if (e.persisted && Cloud.busy && !Cloud.hint) { Cloud.busy = false; lsSet(K_REDIR, null); updateSyncUI(); } });   /* back from Google/handler page via bfcache */
 
 /* ---------- events ---------- */
 $main.addEventListener('click', e => {
@@ -3059,104 +3119,64 @@ setInterval(() => { if (!document.hidden) tick(); }, 1000);
   window.dayflowWrap = {open};
 })();
 
-/* ---------- Google sign-in screen: full-screen view with a particle-sphere canvas ----------
-   View + canvas only. Signing in is the existing cloudSignIn() (GoogleAuthProvider: popup, redirect fallback);
-   nothing here touches `state`, Firestore, localStorage or sw.js. Closes itself once Cloud.hint is set. */
+/* ---------- Google sign-in screen: full-screen view with a Vanta.js GLOBE backdrop (monochrome) ----------
+   View only. Signing in is the existing cloudSignIn(); nothing here touches `state`, Firestore, localStorage or sw.js.
+   three.js + Vanta load lazily from cdnjs the first time the screen opens (cross-origin, so sw.js never touches them).
+   Offline, prefers-reduced-motion, a blocked CDN or no WebGL all fall back to a static monochrome globe drawing.
+   The effect is destroyed when the screen closes. Closes itself once Cloud.hint is set. */
 (function () {
   const G_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-  let el = null, prev = null, orb = null, mo = null, appEl = null;
+  const VANTA_SRC = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.globe.min.js'];
+  const GLOBE = {   /* charcoal/slate backdrop (not pure black), off-white lines and points, silver secondary */
+    mouseControls:true, touchControls:true, gyroControls:false, minHeight:200, minWidth:200, scale:1, scaleMobile:1,
+    color:0xf2f1ec, color2:0x9aa2ad, backgroundColor:0x171a20, size:1.1
+  };
+  let el = null, prev = null, vfx = null, appEl = null, tok = 0, libP = null;
 
-  /* ----- particle sphere: ~520 soft dots, 30 fps cap, pre-rendered dot sprites, pauses when hidden/closed ----- */
-  function makeOrb(cv, root) {
-    const g = cv.getContext('2d'), reduce = reducedMotion(), N = 520, CELL = 32, TAU = Math.PI * 2;
-    const X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N), A = new Uint8Array(N);
-    const PX = new Float32Array(N), PY = new Float32Array(N), PZ = new Float32Array(N), PB = new Float32Array(N);
-    const GA = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * GA;
-      X[i] = Math.cos(a) * r; Y[i] = y; Z[i] = Math.sin(a) * r; A[i] = i % 7 === 0 ? 1 : 0;
-    }
-    const dust = Array.from({length:16}, (_, i) => ({x:Math.random(), y:Math.random(), vx:(Math.random() - 0.5) * 0.018, vy:(Math.random() - 0.5) * 0.018,
-      r:i % 9 === 0 ? 2.6 : 0.8 + Math.random() * 1.3, f:0.6 + Math.random() * 1.6, ph:Math.random() * TAU, big:i % 9 === 0}));
-    let W = 0, u = 1, raf = 0, last = 0, ang = 0.9, wave = 1.2, tt = 0, cols = null, atlas = null;
-
-    function sprite(c) {   /* one soft round dot in the given colour */
-      const a = document.createElement('canvas'), x = a.getContext('2d'), h = CELL / 2, col = c.join(',');
-      a.width = a.height = CELL;
-      const gr = x.createRadialGradient(h, h, 0, h, h, h);
-      gr.addColorStop(0, 'rgba(' + col + ',1)'); gr.addColorStop(0.32, 'rgba(' + col + ',.95)'); gr.addColorStop(0.5, 'rgba(' + col + ',.22)'); gr.addColorStop(1, 'rgba(' + col + ',0)');
-      x.fillStyle = gr; x.fillRect(0, 0, CELL, CELL);
-      return a;
-    }
-    function recolor() {   /* theme-synced: text colour + primary come from the live CSS variables */
-      const cs = getComputedStyle(root);
-      const tx = (cs.color.match(/[\d.]+/g) || [245, 245, 247]).slice(0, 3).map(Number);
-      const ac = (cs.getPropertyValue('--prim-rgb') || '60,196,177').split(',').map(s => +s.trim() || 0);
-      cols = {tx, ac, light:(0.2126 * tx[0] + 0.7152 * tx[1] + 0.0722 * tx[2]) / 255 < 0.5};
-      atlas = [sprite(tx), sprite(ac)];
-      if (!raf) draw(tt);
-    }
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), s = Math.max(120, Math.round(cv.clientWidth * dpr));
-      if (cv.width !== s) { cv.width = s; cv.height = s; }
-      W = s; u = s / 300;
-      if (!raf) draw(tt);
-    }
-    function draw(t) {
-      if (!cols || !W) return;
-      const S = W, c = S / 2, R = S * 0.335, tx = cols.tx, ac = cols.ac;
-      const rgba = (a, al) => 'rgba(' + a.join(',') + ',' + al + ')';
-      g.clearRect(0, 0, S, S);
-      dust.forEach(p => {
-        const tw = 0.5 + 0.5 * Math.sin(t * p.f + p.ph);
-        g.fillStyle = rgba(p.big ? ac : tx, (0.12 + 0.6 * tw) * (p.big ? 1 : 0.85));
-        g.beginPath(); g.arc(p.x * S, p.y * S, p.r * u, 0, TAU); g.fill();
-      });
-      g.lineWidth = Math.max(1, 1.3 * u); g.strokeStyle = rgba(tx, 0.5);
-      g.beginPath(); g.arc(c, c, S * 0.385, 0, TAU); g.stroke();
-      const ca = Math.cos(ang), sa = Math.sin(ang), tl = 0.36 + Math.sin(t * 0.3) * 0.07, ct = Math.cos(tl), st = Math.sin(tl);
-      const ph = wave * 0.25 + 0.6, cp = Math.cos(ph), sp = Math.sin(ph), off = Math.sin(wave) * 0.85;
-      for (let i = 0; i < N; i++) {
-        const x1 = X[i] * ca + Z[i] * sa, z1 = -X[i] * sa + Z[i] * ca, y2 = Y[i] * ct - z1 * st, z2 = Y[i] * st + z1 * ct, pp = 1 / (1 - z2 * 0.25);
-        PX[i] = c + x1 * R * pp; PY[i] = c + y2 * R * pp; PZ[i] = z2;
-        const d = x1 * cp + y2 * sp - off; PB[i] = Math.exp(-d * d / 0.02);   /* sweeping highlight band */
-      }
-      for (let pass = 0; pass < 2; pass++) {   /* back hemisphere first, then front */
-        for (let i = 0; i < N; i++) {
-          if ((PZ[i] >= 0) !== (pass === 1)) continue;
-          const z01 = (PZ[i] + 1) / 2, b = PB[i] * (0.45 + 0.55 * z01), s = (5 + 5 * z01 + 6 * b) * u;
-          g.globalAlpha = Math.min(1, 0.1 + 0.6 * Math.pow(z01, 1.4) + 0.5 * b);
-          g.drawImage((A[i] || b > 0.4) ? atlas[1] : atlas[0], 0, 0, CELL, CELL, PX[i] - s / 2, PY[i] - s / 2, s, s);
-        }
-      }
-      g.globalAlpha = 1;
-      const gx = c + Math.sin(t * 0.7) * R * 0.16, gy = c + Math.cos(t * 0.9) * R * 0.12, gr = R * 0.5, gc = cols.light ? ac : tx;
-      const gg = g.createRadialGradient(gx, gy, 0, gx, gy, gr);
-      gg.addColorStop(0, rgba(gc, 0.85 * (0.75 + 0.25 * Math.sin(t * 2)))); gg.addColorStop(0.18, rgba(gc, 0.28)); gg.addColorStop(1, rgba(gc, 0));
-      g.fillStyle = gg; g.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
-      g.fillStyle = 'rgb(' + gc.join(',') + ')'; g.beginPath(); g.arc(gx, gy, 3.2 * u, 0, TAU); g.fill();
-    }
-    function loop(ts) {
-      raf = requestAnimationFrame(loop);
-      if (ts - last < 32) return;
-      const dt = Math.min(0.1, (ts - last) / 1000); last = ts;
-      ang += dt * 0.42; wave += dt * 0.9; tt += dt;
-      dust.forEach(p => { p.x = (p.x + p.vx * dt + 1) % 1; p.y = (p.y + p.vy * dt + 1) % 1; });
-      draw(tt);
-    }
-    function start() { if (reduce || raf) return; last = performance.now(); raf = requestAnimationFrame(loop); }
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-    recolor(); resize(); if (reduce) draw(0);
-    function destroy() { stop(); atlas = null; cols = null; cv.width = cv.height = 0; }
-    return {start, stop, resize, recolor, destroy};
+  function loadScript(src) {
+    return new Promise((ok, no) => {
+      const s = document.createElement('script');
+      let done = false;
+      const t = setTimeout(() => fin(no, new Error('timeout')), 12000);
+      function fin(f, v) { if (done) return; done = true; clearTimeout(t); if (f === no) s.remove(); f(v); }
+      s.src = src; s.async = false; s.onload = () => fin(ok); s.onerror = () => fin(no, new Error('load failed'));
+      document.head.appendChild(s);
+    });
+  }
+  function loadLib() {
+    if (window.THREE && window.VANTA && window.VANTA.GLOBE) return Promise.resolve();
+    if (!libP) libP = (window.THREE ? Promise.resolve() : loadScript(VANTA_SRC[0]))
+      .then(() => (window.VANTA && window.VANTA.GLOBE) ? 0 : loadScript(VANTA_SRC[1]))
+      .catch(e => { libP = null; throw e; });
+    return libP;
+  }
+  function globeSVG() {   /* static monochrome globe: outline, meridians, parallels, a few points */
+    const c = 150, R = 118; let p = '<circle cx="' + c + '" cy="' + c + '" r="' + R + '"/>';
+    [0.28, 0.55, 0.82].forEach(k => { p += '<ellipse cx="' + c + '" cy="' + c + '" rx="' + (R * k).toFixed(1) + '" ry="' + R + '"/>'; });
+    [-0.62, -0.31, 0, 0.31, 0.62].forEach(k => { const rx = R * Math.sqrt(1 - k * k); p += '<ellipse cx="' + c + '" cy="' + (c + R * k).toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + (rx * 0.16).toFixed(1) + '"/>'; });
+    [[112,96],[188,118],[142,176],[96,150],[176,70],[204,168]].forEach(d => { p += '<circle class="d" cx="' + d[0] + '" cy="' + d[1] + '" r="2.2"/>'; });
+    return '<svg viewBox="0 0 300 300" aria-hidden="true">' + p + '</svg>';
+  }
+  function destroyGlobe() { if (vfx) { try { vfx.destroy(); } catch (e) {} vfx = null; } }
+  function mountGlobe(root) {
+    const hero = root.querySelector('.si-hero'), host = root.querySelector('.si-globe'), my = ++tok;
+    const fallback = () => { if (my === tok && el === root) hero.classList.add('fb'); };
+    if (reducedMotion() || !navigator.onLine) { fallback(); return; }
+    loadLib().then(() => {
+      if (my !== tok || el !== root) return;                         /* screen closed while the scripts were loading */
+      if (!window.THREE || !window.VANTA || !window.VANTA.GLOBE) throw new Error('vanta missing');
+      vfx = window.VANTA.GLOBE(Object.assign({el:host, THREE:window.THREE}, GLOBE));
+      if (!vfx || !vfx.renderer) { destroyGlobe(); throw new Error('no webgl'); }   /* Vanta swallows WebGL init errors */
+      hero.classList.remove('fb');
+    }).catch(e => { console.warn('Dayflow globe:', e); destroyGlobe(); fallback(); });
   }
 
   function build() {
     const d = document.createElement('div');
     d.className = 'si-screen'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'siT');
-    d.innerHTML = '<div class="si-bar"><button type="button" class="icon-btn" data-si="close" aria-label="Back to Settings">' + icon('left') + '</button></div>'
-      + '<div class="si-main"><div class="si-orb" aria-hidden="true"><canvas></canvas></div>'
-      + '<div class="si-txt"><h2 id="siT">Sign in to Dayflow</h2>'
+    d.innerHTML = '<div class="si-hero" aria-hidden="true"><div class="si-globe"></div><div class="si-fb">' + globeSVG() + '</div></div><div class="si-veil" aria-hidden="true"></div>'
+      + '<div class="si-bar"><button type="button" class="icon-btn" data-si="close" aria-label="Back to Settings">' + icon('left') + '</button></div>'
+      + '<div class="si-main"><div class="si-txt"><h2 id="siT">Sign in to Dayflow</h2>'
       + '<p class="si-sub">Back up your data and keep your devices in sync. Dayflow works offline either way.</p>'
       + '<button type="button" class="btn btn-primary si-go" data-si="go"><span class="si-g">' + G_SVG + '</span><span class="si-go-t">Continue with Google</span></button>'
       + '<p class="si-msg" role="status" aria-live="polite"></p>'
@@ -3189,8 +3209,6 @@ setInterval(() => { if (!document.hidden) tick(); }, 1000);
     else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
   }
-  const onVis = () => { if (!orb) return; if (document.hidden) orb.stop(); else orb.start(); };
-  const onResize = () => { if (orb) orb.resize(); };
 
   function open() {
     if (el || Cloud.hint) return;
@@ -3205,20 +3223,15 @@ setInterval(() => { if (!document.hidden) tick(); }, 1000);
       else if (b.dataset.si === 'go' && b.getAttribute('aria-disabled') !== 'true') cloudSignIn();
     });
     document.addEventListener('keydown', onKey);
-    document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('resize', onResize);
-    orb = makeOrb(el.querySelector('canvas'), el);
-    if (window.MutationObserver) { mo = new MutationObserver(() => { if (orb) orb.recolor(); }); mo.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme', 'style']}); }
-    sync(); cloudPrefetch();   /* preloading the SDK keeps the popup inside the tap's user activation */
-    if (!document.hidden) orb.start();
+    sync(); cloudPrefetch();   /* preloading the Firebase SDK keeps the popup inside the tap's user activation */
+    mountGlobe(el);
     el.querySelector('[data-si="go"]').focus({preventScroll:true});
   }
   function close(signedIn) {
     if (!el) return;
-    const node = el; el = null;
-    if (orb) { orb.destroy(); orb = null; }
-    if (mo) { mo.disconnect(); mo = null; }
-    document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', onResize);
+    const node = el; el = null; tok++;
+    destroyGlobe();
+    document.removeEventListener('keydown', onKey);
     if (appEl) { appEl.removeAttribute('inert'); appEl = null; }
     if (reducedMotion()) node.remove(); else { node.classList.add('closing'); setTimeout(() => node.remove(), 230); }
     const back = prev; prev = null;
@@ -3237,10 +3250,62 @@ buildNav();
 render();
 cloudStart();
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  const regSW = () => { navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(() => {}); };
+/* ---------- PWA updates: "Update available — Reload" ----------
+   A new sw.js installs in the background and waits. We only show a small notice; nothing reloads until the user taps Reload,
+   which posts SKIP_WAITING and reloads exactly once when the new worker takes control (guarded against reload loops). */
+(function () {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  const SW = navigator.serviceWorker, K_RELOAD = 'dayflow.swReload';
+  let reg = null, bar = null, wanted = false, reloading = false, lastCheck = 0;
+  const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+
+  function hideBar() { if (bar) { bar.remove(); bar = null; } }
+  function showBar() {
+    if (bar) return;
+    bar = document.createElement('div'); bar.className = 'upd'; bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span class="upd-t">Update available</span><button type="button" class="upd-go">Reload</button><button type="button" class="upd-x" aria-label="Dismiss update notice">×</button>';
+    bar.querySelector('.upd-go').addEventListener('click', applyUpdate);
+    bar.querySelector('.upd-x').addEventListener('click', hideBar);
+    document.body.appendChild(bar);
+    requestAnimationFrame(() => { if (bar) bar.classList.add('show'); });
+  }
+  function doReload() {
+    if (reloading) return;
+    if (Date.now() - (parseInt(ssGet(K_RELOAD), 10) || 0) < 10000) return;   /* just reloaded for an update: never loop */
+    reloading = true; ssSet(K_RELOAD, String(Date.now()));
+    location.reload();                                                       /* pagehide flushes local + cloud saves */
+  }
+  function applyUpdate() {
+    const w = reg && reg.waiting, go = bar && bar.querySelector('.upd-go');
+    wanted = true;
+    if (!w) { doReload(); return; }
+    if (go) { go.disabled = true; go.textContent = 'Updating…'; }
+    w.postMessage({type:'SKIP_WAITING'});
+    setTimeout(() => {
+      if (reloading) return;
+      wanted = false;
+      if (go) { go.disabled = false; go.textContent = 'Reload'; }
+      toast('Couldn’t switch to the new version yet. Close and reopen Dayflow to finish updating.');
+    }, 5000);
+  }
+  SW.addEventListener('controllerchange', () => { if (wanted) doReload(); });   /* only the tab where Reload was tapped reloads */
+
+  function watch(r) {
+    reg = r;
+    if (r.waiting && SW.controller) showBar();                                  /* an update finished installing earlier */
+    r.addEventListener('updatefound', () => {
+      const nw = r.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => { if (nw.state === 'installed' && SW.controller) showBar(); });
+    });
+  }
+  const check = () => { if (!reg || document.hidden || Date.now() - lastCheck < 600000) return; lastCheck = Date.now(); reg.update().catch(() => {}); };
+  const regSW = () => { SW.register('sw.js', {updateViaCache:'none'}).then(watch).catch(() => {}); };
   if (document.readyState === 'complete') regSW(); else window.addEventListener('load', regSW);
-}
+  document.addEventListener('visibilitychange', check);
+  setInterval(check, 3600000);                                                  /* installed apps stay open for days */
+})();
 </script>
 </body>
 </html>
