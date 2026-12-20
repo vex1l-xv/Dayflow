@@ -4,7 +4,7 @@
 
    Updates: a new version installs in the background and then WAITS. The page shows "Update available — Reload"
    and, when the user taps Reload, posts { type: 'SKIP_WAITING' } so the new worker takes over. Nothing reloads by itself. */
-const CACHE = 'dayflow-v6';
+const CACHE = 'dayflow-v7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
