@@ -1080,7 +1080,7 @@ function lmUse(key) {
   lmRefresh();
 }
 function lmPick(key) {
-  const narrow = matchMedia('(max-width: 768px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+  const narrow = matchMedia('(max-width: 768px)').matches;
   if (key === 'desktop1' && narrow) { openDialog({title:'Desktop view only', html:'<p>Desktop background can only be used in desktop view.</p>', buttons:[{label:'Got it', kind:'btn-primary'}]}); return; }
   lmUse(key);
 }
