@@ -836,6 +836,7 @@ function save() {
   cloudChanged();
 }
 function persistLocal() {
+  if (acctSwitching) return;
   pfLookCheck();
   if (!storageOK) return;
   try {
@@ -1163,7 +1164,9 @@ const pfU = k => Number(pfGet('u.' + k)) || 0;
 const pfLook = () => Object.assign(Object.fromEntries(LOOK_KEYS.map(k => [k, state.settings[k]])), {glassT:LM.glassT, glassB:LM.glassB, dim:LM.dim, grain:LM.grain});
 function pfSoon() { clearTimeout(pfTimer); pfTimer = setTimeout(pfSync, 900); }
 function pfTouch(k) { lmPrefSave('u.' + k, Date.now()); pfSoon(); }
+var acctSwitching;
 function pfLookCheck() {
+  if (acctSwitching) return;
   try { const now = JSON.stringify(pfLook()), was = pfGet('look'); if (now === was) return; lmPrefSave('look', now); if (was !== null) pfTouch('look'); } catch (e) {}
 }
 async function pfEncode(blob, max, cap) {
@@ -2949,25 +2952,31 @@ async function cloudAuthChanged(user) {
   const hint = {uid:user.uid, name:str(user.displayName || '', 120), email:str(user.email || '', 200), photo:str(user.photoURL || '', 500)};
   const owner = lsGet(K_OWNER);
   if (owner && owner !== user.uid && Cloud.uid !== user.uid) {
-    const choice = await openDialog({
-      title:'Use the data on this device?', cancelValue:'cancel',
-      html:`<p class="muted">This device still holds Dayflow data from a different account. You’re signing in as <strong>${esc(hint.email || hint.name || 'this account')}</strong>.</p>`,
-      buttons:[{label:'Cancel sign-in', value:'cancel'}, {label:'Merge it into this account', value:'merge'}, {label:'Replace it with this account’s data', value:'replace', kind:'btn-primary'}]
-    });
-    if (seq !== Cloud.seq) return;
-    if (choice === 'cancel') { stopSync(); try { await Cloud.fu.signOut(Cloud.auth); } catch (e) {} return; }
-    if (choice === 'replace') wipeLocal();
+    try { await swapAccount(owner, user.uid); }
+    catch (e) { console.warn('Dayflow account switch:', e); toast('Couldn’t switch accounts. Free some storage and try again.'); stopSync(); try { await Cloud.fu.signOut(Cloud.auth); } catch (x) {} return; }
+    lsSet(K_ACCT, jstr(hint)); lsSet(K_OWNER, user.uid);
+    location.reload(); return;
   }
   Cloud.hint = hint; Cloud.busy = false; Cloud.signInMsg = '';
   lsSet(K_ACCT, jstr(hint)); lsSet(K_OWNER, user.uid);
   await startSync(user.uid, seq);
 }
-function wipeLocal() {
-  const keep = state.settings;
-  state = normalize({}); copyLook(state.settings, keep);
-  lmPrefSave('acct', '');
-  ['avatar', 'banner'].forEach(k => { lmStore.del(k).then(() => { lmSetUrl(k, null); LM.meta[k] = null; lmRefresh(); }).catch(() => {}); });
-  invalidate(); persistLocal(); render();
+/* Each account keeps its own setup on this device: put the old one away, bring the new one out, then reload. */
+async function swapAccount(from, to) {
+  const media = ['avatar', 'banner', 'video', 'poster', 'photo'];
+  const mine = k => [STORE_KEY, 'dayflow.theme', 'dayflow.brightness', 'dayflow.still', 'dayflow.range', 'dayflow.wrap'].includes(k) || k.startsWith(LM_PFX);
+  persistLocal();
+  acctSwitching = true;   /* stops the old in-memory setup being written over the new one */
+  try {
+    const now = {};
+    Object.keys(localStorage).filter(mine).forEach(k => { now[k] = localStorage.getItem(k); });
+    const next = JSON.parse(localStorage.getItem('dayflow.stash.' + to) || '{}');
+    localStorage.setItem('dayflow.stash.' + from, JSON.stringify(now));
+    for (const k of media) { const r = await lmIDB.get(k); if (r) await lmIDB.put(from + ':' + k, r); else await lmIDB.del(from + ':' + k); }
+    for (const k of media) { const r = await lmIDB.get(to + ':' + k); if (r) await lmIDB.put(k, r); else await lmIDB.del(k); }
+    Object.keys(now).forEach(k => localStorage.removeItem(k));
+    Object.entries(next).forEach(([k, v]) => localStorage.setItem(k, v));
+  } catch (e) { acctSwitching = false; throw e; }
 }
 async function startSync(uid, seq) {
   stopSync();
