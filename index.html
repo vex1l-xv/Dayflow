@@ -1433,6 +1433,7 @@ function lmProfileSection() {
     <div class="pf-banner">${hasB ? `<img src="${LM.urls.banner}" alt="">` : ''}</div>
     ${hasA || hasB ? `<button type="button" class="pf-edit" data-act="pfEdit" aria-pressed="${editing}" aria-label="${editing ? 'Done editing profile' : 'Edit profile'}">${icon(editing ? 'check' : 'edit')}</button>` : ''}
     <div class="pf-id"><span class="avatar" aria-hidden="true">${hasA ? `<img src="${LM.urls.avatar}" alt="">` : ini}</span><strong>${esc(name)}</strong>${h && h.email && h.name ? `<span class="muted small">${esc(h.email)}</span>` : ''}</div>
+    ${pfHidden() ? '<p class="hint">Sign in to see and edit your photo and banner.</p>' : ''}
     ${btns ? `<div class="pf-ctl">${btns}</div><p class="hint">${h ? 'Photo and banner sync to your account.' : 'Saved on this device. Sign in to sync them.'}</p>` : ''}
   </section>`;
 }
@@ -3926,7 +3927,7 @@ setInterval(() => { if (!document.hidden) tick(); }, 1000);
   function mountGlobe(root) {
     const hero = root.querySelector('.si-hero'), host = root.querySelector('.si-globe'), my = ++tok;
     const fallback = () => { if (my === tok && el === root) hero.classList.add('fb'); };
-    if (reducedMotion() || !navigator.onLine) { fallback(); return; }
+    if (still || !navigator.onLine) { fallback(); return; }
     loadLib().then(() => {
       if (my !== tok || el !== root) return;                         /* screen closed while the scripts were loading */
       if (!window.THREE || !window.VANTA || !window.VANTA.GLOBE) throw new Error('vanta missing');
