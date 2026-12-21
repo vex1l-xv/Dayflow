@@ -3132,21 +3132,18 @@ async function cloudSignIn() {
 async function cloudSignOutFlow() {
   const choice = await openDialog({
     title:'Sign out?', cancelValue:'cancel',
-    html:'<p class="muted">Your data is stored in your account. Choose whether this device keeps a copy.</p>',
-    buttons:[{label:'Cancel', value:'cancel'}, {label:'Sign out and clear this device', value:'clear', kind:'btn-outline-danger'}, {label:'Sign out, keep a copy', value:'keep', kind:'btn-primary'}]
+    buttons:[{label:'Cancel', value:'cancel'}, {label:'Sign out', value:'keep', kind:'btn-primary'}]
   });
-  if (choice === 'cancel') return;
+  if (choice !== 'keep') return;
   if (Cloud.ready && navigator.onLine) {                       /* get the latest edits into the cloud first */
     clearTimeout(Cloud.pushTimer); Cloud.pushTimer = null;
     await cloudPush();
   }
-  if (choice === 'clear' && Cloud.status !== 'synced') { toast('Couldn’t upload your latest changes, so nothing was cleared. Try again when you’re online.'); return; }
   stopSync(); Cloud.seq++;
   try { if (Cloud.fu && Cloud.auth) await Cloud.fu.signOut(Cloud.auth); } catch (e) {}
   Cloud.hint = null; Cloud.busy = false; lsSet(K_ACCT, null); lsSet(K_SYNCED, null); Cloud.lastSync = null;
-  if (choice === 'clear') { lsSet(K_OWNER, null); wipeLocal(); }
   setStatus('off');
-  toast(choice === 'clear' ? 'Signed out and cleared this device.' : 'Signed out. Your data stays on this device.');
+  toast('Signed out.');
 }
 function cloudSyncNow() {
   if (!Cloud.hint) return;
