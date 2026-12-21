@@ -633,9 +633,10 @@ textarea,input[type=text],input[type=search],input:not([type]){font-size:max(16p
 <style>/* PC layout; phones are unaffected */
 @media (min-width:900px){
 .dialog{max-width:540px;padding:28px}
-.si-screen .si-hero{right:42%;bottom:0}.si-screen .si-veil{display:none}
+.si-screen .si-hero{right:0;bottom:0}
+.si-screen .si-veil{background:linear-gradient(90deg,rgba(23,26,32,.92) 0%,rgba(23,26,32,.7) 28%,rgba(23,26,32,0) 52%)}
 .si-screen .si-bar{position:fixed;top:16px;left:20px;width:auto}
-.si-screen .si-main{position:fixed;top:0;right:0;bottom:0;width:42%;max-width:none;justify-content:center;padding:40px;background:#171a20;overflow:auto}
+.si-screen .si-main{position:fixed;top:0;left:0;bottom:0;width:42%;max-width:none;justify-content:center;padding:40px;overflow:auto}
 .si-screen .si-txt{max-width:380px}
 .j-view{max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:28px;align-items:start;align-content:start}
 .j-view>.j-top,.j-view>.j-search,.j-view>#jlist{grid-column:1/-1}
