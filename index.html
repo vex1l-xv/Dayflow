@@ -558,7 +558,6 @@ html.lm-still #dfBgStatic{display:block}
 #dfBgScrim{position:absolute;inset:0;background:rgba(var(--scrim-rgb),var(--scrim-a,.45))}
 html[data-style="glass"].lm-bg #dfBgScrim{background:linear-gradient(rgba(var(--prim-rgb),.07),rgba(var(--prim-rgb),.07)),rgba(var(--scrim-rgb),var(--scrim-a,.45))}
 html[data-style="glass"].lm-bg body::before{opacity:.55}
-@media (prefers-reduced-motion:reduce){#dfBgVideo{display:none}#dfBgStatic{display:block}}
 .card.sec.profile{position:relative;padding:0 0 18px;overflow:hidden;text-align:center}
 .pf-banner{height:160px;background:linear-gradient(135deg,var(--surface2),var(--surface))}
 .pf-banner img{width:100%;height:100%;object-fit:cover;display:block}
@@ -630,6 +629,20 @@ textarea,input[type=text],input[type=search],input:not([type]){font-size:max(16p
 .j-head button{width:44px;height:44px;border:0;background:none;color:inherit}.j-head svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .j-dlg textarea{field-sizing:content;min-height:9em;max-height:45dvh}.j-dlg[open]{animation:jIn .22s ease-out}@keyframes jIn{from{opacity:0;translate:0 14px}}
 @media(prefers-reduced-motion:reduce){button,summary{transition:none}button:active{scale:1}.j-dlg[open]{animation:none}}
+</style>
+<style>/* PC layout; phones are unaffected */
+@media (min-width:900px){
+.dialog{max-width:540px;padding:28px}
+.si-screen .si-hero{right:42%;bottom:0}.si-screen .si-veil{display:none}
+.si-screen .si-bar{position:fixed;top:16px;left:20px;width:auto}
+.si-screen .si-main{position:fixed;top:0;right:0;bottom:0;width:42%;max-width:none;justify-content:center;padding:40px;background:#171a20;overflow:auto}
+.si-screen .si-txt{max-width:380px}
+.j-view{max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:28px;align-items:start;align-content:start}
+.j-view>.j-top,.j-view>.j-search,.j-view>#jlist{grid-column:1/-1}
+.j-view>.j-deck{grid-column:1;grid-row:4}.j-view>.j-add{grid-column:1;grid-row:5;justify-self:center}
+.j-view>.j-cal{grid-column:2;grid-row:4/span 2;position:static;margin-top:8px}
+.j-view .j-handle{visibility:hidden}.j-text{height:min(50vh,460px)}
+}
 </style>
 </head>
 <body>
@@ -1234,7 +1247,7 @@ function lmSync() {
   st.setProperty('--glass-blur', LM.glassB + 'px');
   st.setProperty('--glass-blur-dlg', Math.round(LM.glassB * 1.27) + 'px');
   st.setProperty('--scrim-a', (LM.dim / 100).toFixed(2));
-  const reduced = reducedMotion(), src = lmSrc(), photo = LM.bgKey === 'photo', hasB = !!LM.urls.banner;
+  const reduced = still, src = lmSrc(), photo = LM.bgKey === 'photo', hasB = !!LM.urls.banner;
   const on = LM.bgOn && !!src && (photo || !reduced || hasB);   /* reduced motion with no banner: plain theme, layer removed */
   root.classList.toggle('lm-bg', on);
   root.classList.toggle('lm-still', on && (photo || reduced));
