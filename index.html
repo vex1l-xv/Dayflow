@@ -1096,6 +1096,7 @@ function lmUse(key) {
 function lmPick(key) {
   const narrow = matchMedia('(max-width: 768px)').matches;
   if (key === 'desktop1' && narrow) { openDialog({title:'Desktop view only', html:'<p>Desktop background can only be used in desktop view.</p>', buttons:[{label:'Got it', kind:'btn-primary'}]}); return; }
+  if (key.startsWith('mobile') && !narrow) { openDialog({title:'Mobile view only', html:'<p>Mobile background can only be used in mobile view.</p>', buttons:[{label:'Got it', kind:'btn-primary'}]}); return; }
   lmUse(key);
 }
 const lmIsQuota = e => !!e && (e.name === 'QuotaExceededError' || e.code === 22);
@@ -1247,7 +1248,7 @@ function lmSync() {
   st.setProperty('--glass-blur', LM.glassB + 'px');
   st.setProperty('--glass-blur-dlg', Math.round(LM.glassB * 1.27) + 'px');
   st.setProperty('--scrim-a', (LM.dim / 100).toFixed(2));
-  const reduced = still, src = lmSrc(), photo = LM.bgKey === 'photo', hasB = !!LM.urls.banner;
+  const reduced = still, src = lmSrc(), photo = LM.bgKey === 'photo', hasB = !!pfUrl('banner');
   const on = LM.bgOn && !!src && (photo || !reduced || hasB);   /* reduced motion with no banner: plain theme, layer removed */
   root.classList.toggle('lm-bg', on);
   root.classList.toggle('lm-still', on && (photo || reduced));
@@ -1264,7 +1265,7 @@ function lmSync() {
       try { const p = v.play(); if (p && p.catch) p.catch(() => { LM.retry = true; }); } catch (e) { LM.retry = true; }
     } else { try { v.pause(); } catch (e) {} }
   }
-  if (s) s.style.backgroundImage = on && (photo || reduced) ? 'url("' + (photo ? src : LM.urls.banner) + '")' : '';
+  if (s) s.style.backgroundImage = on && (photo || reduced) ? 'url("' + (photo ? src : pfUrl('banner')) + '")' : '';
 }
 window.__dfLocalSync = lmSync;
 $('#dfBgVideo').addEventListener('error', () => { if (BG_DEFAULTS[LM.bgKey] && $('#dfBgVideo').getAttribute('src')) toast('Couldn’t load this background. Check the video file and your connection.'); });
@@ -1423,11 +1424,11 @@ function lmField(f, t) {
   lmSync();
 }
 function lmProfileSection() {
-  const h = Cloud.hint, name = (h && (h.name || h.email)) || 'You', hasA = !!LM.urls.avatar, hasB = !!LM.urls.banner;
+  const h = Cloud.hint, name = (h && (h.name || h.email)) || 'You', hasA = !!pfUrl('avatar'), hasB = !!pfUrl('banner');
   const ini = esc(((name || '').trim()[0] || '?').toUpperCase()), editing = pfEdit && (hasA || hasB);
   /* unset media always offers Add; set media shows Change / Remove only while editing */
   const ctl = (has, pick, clear, noun) => has && !editing ? '' : `<button type="button" class="btn btn-soft" data-act="${pick}">${icon('up')}${has ? 'Change' : 'Add'} ${noun}</button>${has ? `<button type="button" class="btn btn-ghost" data-act="${clear}">${icon('trash')}Remove ${noun}</button>` : ''}`;
-  const btns = ctl(hasA, 'pickAvatar', 'clearAvatar', 'photo') + ctl(hasB, 'pickBanner', 'clearBanner', 'banner');
+  const btns = pfHidden() ? '' : ctl(hasA, 'pickAvatar', 'clearAvatar', 'photo') + ctl(hasB, 'pickBanner', 'clearBanner', 'banner');
   return `<section class="card sec profile" aria-label="Profile">
     <div class="pf-banner">${hasB ? `<img src="${LM.urls.banner}" alt="">` : ''}</div>
     ${hasA || hasB ? `<button type="button" class="pf-edit" data-act="pfEdit" aria-pressed="${editing}" aria-label="${editing ? 'Done editing profile' : 'Edit profile'}">${icon(editing ? 'check' : 'edit')}</button>` : ''}
@@ -1590,9 +1591,12 @@ function moveGlide(instant) {
   if (jump) { void g.offsetWidth; g.style.transition = ''; }
 }
 window.addEventListener('resize', () => moveGlide(true));
+/* an account's photo and banner stay stored but hidden while it is signed out */
+function pfHidden() { try { return !localStorage.getItem('dayflow.acct') && !!localStorage.getItem('dayflow.owner'); } catch (e) { return false; } }
+function pfUrl(k) { return pfHidden() ? '' : LM.urls[k]; }
 function syncNavAvatar() {
   const el = document.querySelector('#nav [data-shortcut=account] .nav-ic');
-  if (el) el.innerHTML = LM.urls.avatar ? `<img class="nav-av" src="${LM.urls.avatar}" alt="">` : icon('person');
+  if (el) el.innerHTML = pfUrl('avatar') ? `<img class="nav-av" src="${pfUrl('avatar')}" alt="">` : icon('person');
 }
 /* ---------- Today view ---------- */
 function pill(ic, text, ok) { return `<span class="pill ${ok ? 'ok' : ''}">${icon(ic)}${esc(text)}</span>`; }
@@ -2902,6 +2906,7 @@ function acctInner() {
 }
 const isEditing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $main.contains(a); };
 function updateSyncUI() {
+  syncNavAvatar();
   if (window.dayflowSignIn) window.dayflowSignIn.sync();   /* keeps the sign-in screen (if open) in step with Cloud.busy / signInMsg / Cloud.hint */
   if (!!Cloud.hint !== Cloud.renderedHint || (tab === 'settings' && !$('#acctBox'))) {
     if (isEditing()) Cloud.pendingRender = true; else render();
@@ -3164,7 +3169,7 @@ async function cloudSignOutFlow() {
   stopSync(); Cloud.seq++;
   try { if (Cloud.fu && Cloud.auth) await Cloud.fu.signOut(Cloud.auth); } catch (e) {}
   Cloud.hint = null; Cloud.busy = false; lsSet(K_ACCT, null); lsSet(K_SYNCED, null); Cloud.lastSync = null;
-  setStatus('off');
+  setStatus('off'); syncNavAvatar(); lmSync();
   toast('Signed out.');
 }
 function cloudSyncNow() {
