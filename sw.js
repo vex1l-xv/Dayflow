@@ -8,7 +8,7 @@
    User-picked media (profile photo, banner, MP4 background) is cached in IndexedDB on the device and is rendered from blob: URLs.
    It never goes through the network or Cache Storage, and must never be listed in ASSETS. Range requests and partial (206)
    responses are never cached either, so video seeking and streaming always go straight to the browser. */
-const CACHE = 'dayflow-v15';
+const CACHE = 'dayflow-v16';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 /* bundled decorative image: cached best-effort so a missing file can never block installation */
 const OPTIONAL = ['./cover.jpg'];
